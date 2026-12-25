@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let'sVibe</title>
+<link rel="stylesheet"
+href="https://unpkg.com/lucide-static@latest/font/lucide.css">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, #593b9c, transparent 35%),
+    radial-gradient(circle at 90% 80%, #164b72, transparent 35%),
+    #090b16;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: #ffffff12;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff20;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #b9a0ff;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  color: white;
+  background: #8058e8;
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+input, textarea {
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  padding: 12px;
+  color: white;
+  outline: none;
+  width: 100%;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #aaa;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+aside {
+  width: 190px;
+  padding: 25px 15px;
+  border-right: 1px solid #ffffff20;
+}
+
+aside button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 10px;
+  background: transparent;
+}
+
+aside button.active, aside button:hover {
+  background: #ffffff20;
+}
+
+main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.glass {
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(18px);
+}
+
+.search {
+  max-width: 420px;
+  margin-bottom: 25px;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.categories button {
+  background: #ffffff18;
+}
+
+.categories button.active {
+  background: #8058e8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  overflow: hidden;
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #111;
+  border-radius: 13px;
+}
+
+.video-card h3 {
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.actions button {
+  background: #ffffff20;
+  padding: 8px 11px;
+}
+
+.form-area {
+  max-width: 500px;
+  display: grid;
+  gap: 14px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8);
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.chat {
+  height: 230px;
+  overflow-y: auto;
+  background: #00000030;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.chat p {
+  margin: 8px 0;
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.short video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #111;
+}
+
+footer {
+  color: #999;
+  text-align: center;
+  padding: 25px;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    display: block;
+  }
+
+  aside {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid #ffffff20;
+  }
+
+  aside button {
+    width: auto;
+    white-space: nowrap;
+    margin: 0 5px;
+  }
+
+  main {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Let'sVibe.</div>
+  <button onclick="showPage('upload')">＋ Upload</button>
+</header>
+
+<div class="layout">
+
+<aside>
+  <button class="active" onclick="showPage('home',this)">⌂ Home</button>
+  <button onclick="showPage('explore',this)">⌕ Explore</button>
+  <button onclick="showPage('upload',this)">＋ Upload</button>
+  <button onclick="showPage('profile',this)">♙ Profile</button>
+</aside>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <h1>Welcome to Let'sVibe 👋</h1>
+  <p class="muted">Watch something. Share something. Vibe together.</p>
+
+  <input class="search" id="homeSearch"
+    placeholder="Search videos..."
+    oninput="searchVideos(this.value)">
+
+  <div class="categories">
+    <button class="active" onclick="showCategory('videos',this)">Videos</button>
+    <button onclick="showCategory('shorts',this)">Shorts</button>
+    <button onclick="showCategory('live',this)">Live</button>
+  </div>
+
+  <div id="videos" class="grid"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="page">
+  <h1>Explore</h1>
+  <p class="muted">Discover videos on Let'sVibe.</p>
+  <input class="search" placeholder="Search videos..."
+    oninput="searchVideos(this.value)">
+  <div id="exploreVideos" class="grid"></div>
+</section>
+
+<!-- UPLOAD -->
+<section id="upload" class="page">
+  <h1>Upload a video</h1>
+  <div class="glass form-area">
+    <input id="videoTitle" placeholder="Video title">
+    <textarea id="videoDescription" placeholder="Description"></textarea>
+    <label>Choose a video</label>
+    <input id="videoFile" type="file" accept="video/*">
+    <button onclick="uploadVideo()">Publish video</button>
+    <p class="muted">Uploads in this prototype stay in this browser session.</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <h1>Your profile</h1>
+  <div class="glass">
+    <div class="profile-avatar">☺</div>
+    <h2 id="profileName">Vibe Creator</h2>
+    <p class="muted">Welcome to your Let'sVibe profile.</p>
+    <input id="newName" placeholder="Change your display name">
+    <br><br>
+    <button onclick="changeName()">Save name</button>
+    <hr>
+    <h3>Your videos</h3>
+    <p id="videoCount">0 uploads</p>
+  </div>
+</section>
+
+<!-- SHORTS -->
+<section id="shorts" class="page">
+  <h1>Shorts</h1>
+  <p class="muted">Quick videos, endless vibes.</p>
+  <div id="shortsVideos" class="shorts-grid"></div>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="page">
+  <h1>Live</h1>
+  <div class="glass">
+    <h2>Live chat preview 🔴</h2>
+    <p class="muted">This is a local chat demo, not a public livestream.</p>
+    <div class="chat" id="chat">
+      <p><b>System:</b> Welcome to Let'sVibe Live!</p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <input id="chatMessage" placeholder="Say something...">
+      <button onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>Let'sVibe © 2026 · Made for good vibes.</footer>
+
+<script>
+let uploadedVideos = [];
+
+function showPage(page, button) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('aside button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  if (button) button.classList.add('active');
+  renderVideos();
+}
+
+function showCategory(category, button) {
+  if (category === 'videos') showPage('home');
+  if (category === 'shorts') showPage('shorts');
+  if (category === 'live') showPage('live');
+
+  document.querySelectorAll('.categories button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  button.classList.add('active');
+}
+
+function uploadVideo() {
+  const title = document.getElementById('videoTitle').value.trim();
+  const description = document.getElementById('videoDescription').value;
+  const file = document.getElementById('videoFile').files[0];
+
+  if (!title || !file) {
+    alert('Please enter a title and choose a video.');
+    return;
+  }
+
+  if (!file.type.startsWith('video/')) {
+    alert('Please choose a video file.');
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  uploadedVideos.unshift({
+    title,
+    description,
+    url,
+    likes: 0,
+    comments: []
+  });
+
+  document.getElementById('videoTitle').value = '';
+  document.getElementById('videoDescription').value = '';
+  document.getElementById('videoFile').value = '';
+
+  alert('Your video was added!');
+  showPage('home');
+}
+
+function renderVideos() {
+  const videos = document.getElementById('videos');
+  const explore = document.getElementById('exploreVideos');
+  const shorts = document.getElementById('shortsVideos');
+
+  videos.innerHTML = '';
+  explore.innerHTML = '';
+  shorts.innerHTML = '';
+
+  uploadedVideos.forEach((v, index) => {
+    const card = `
+      <div class="glass video-card">
+        <video src="${v.url}" controls></video>
+        <h3>${escapeHTML(v.title)}</h3>
+        <p class="muted">${escapeHTML(v.description)}</p>
+        <div class="actions">
+          <button onclick="likeVideo(${index})">♥ ${v.likes}</button>
+          <button onclick="commentVideo(${index})">Comment</button>
+          <button onclick="shareVideo(${index})">Share</button>
+        </div>
+      </div>
+    `;
+
+    videos.innerHTML += card;
+    explore.innerHTML += card;
+
+    shorts.innerHTML += `
+      <div class="short">
+        <video src="${v.url}" controls></video>
+        <h3>${escapeHTML(v.title)}</h3>
+      </div>
+    `;
+  });
+
+  document.getElementById('videoCount').textContent =
+    uploadedVideos.length + ' uploads';
+}
+
+function likeVideo(index) {
+  uploadedVideos[index].likes++;
+  renderVideos();
+}
+
+function commentVideo(index) {
+  const comment = prompt('Write a comment:');
+  if (comment && comment.trim()) {
+    uploadedVideos[index].comments.push(comment.trim());
+    alert('Comment added!');
+  }
+}
+
+function shareVideo(index) {
+  const link = location.href + '#video-' + index;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(link)
+      .then(() => alert('Link copied!'));
+  } else {
+    prompt('Copy this link:', link);
+  }
+}
+
+function searchVideos(query) {
+  const filtered = uploadedVideos.filter(v =>
+    v.title.toLowerCase().includes(query.toLowerCase())
+  );
+
+  const explore = document.getElementById('exploreVideos');
+  explore.innerHTML = '';
+
+  filtered.forEach(v => {
+    explore.innerHTML += `
+      <div class="glass video-card">
+        <video src="${v.url}" controls></video>
+        <h3>${escapeHTML(v.title)}</h3>
+      </div>
+    `;
+  });
+}
+
+function changeName() {
+  const name = document.getElementById('newName').value.trim();
+
+  if (!name) return;
+
+  document.getElementById('profileName').textContent = name;
+  document.getElementById('newName').value = '';
+}
+
+function sendChat() {
+  const input = document.getElementById('chatMessage');
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const p = document.createElement('p');
+  const b = document.createElement('b');
+  b.textContent = 'You: ';
+  p.append(b, document.createTextNode(message));
+
+  document.getElementById('chat').appendChild(p);
+  input.value = '';
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+renderVideos();
+</script>
+
+</body>
+</html>
